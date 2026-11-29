@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tajvid Test Trenajyori — 2-TEST(100 ta test)</title>
+  <!-- Google Fonts: Inter for Cyrillic/Latin UI & Noto Naskh Arabic for crisp Arabic glyphs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            arabic: ['"Noto Naskh Arabic"', 'Amiri', 'serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle custom scrollbars */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Arabic character clarity */
+    .arabic-text {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 1.2em;
+      line-height: 1.75;
+    }
+    /* Custom subtle scrollbar for modal grid */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+  <!-- Top Minimalist Header -->
+  <header class="sticky top-0 z-30 bg-stone-50/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-stone-200/80 dark:border-zinc-800/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Title & Subtitle -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 dark:bg-emerald-500 text-white flex items-center justify-center font-arabic text-xl font-bold shrink-0 shadow-sm">
+          ت
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">
+            Tajvid Test Trenajyori
+          </h1>
+          <p class="text-xs text-stone-500 dark:text-zinc-400 truncate">
+            2-to‘plam • 100 ta test
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Question Map Button -->
+        <button id="openMapBtn" type="button" title="Savollar xaritasi"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:bg-stone-100 dark:hover:bg-zinc-800 transition shadow-2xs">
+          <svg class="w-4 h-4 text-stone-600 dark:text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Xarita</span>
+        </button>
+
+        <!-- Settings / Controls Toggle Button -->
+        <button id="toggleSettingsBtn" type="button" title="Sozlamalar"
+          class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:bg-stone-100 dark:hover:bg-zinc-800 transition shadow-2xs"
+          aria-label="Sozlamalar">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-stone-600 dark:text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" title="Mavzuni o‘zgartirish"
+          class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:bg-stone-100 dark:hover:bg-zinc-800 transition shadow-2xs"
+          aria-label="Mavzuni o‘zgartirish">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 sm:w-5 sm:h-5 text-stone-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Settings & Filter Bar -->
+    <div id="settingsDrawer" class="hidden border-t border-stone-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-900/95">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 space-y-4">
+        <!-- Row 1: Mode & Range Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Study Mode Switcher -->
+          <div>
+            <label class="block text-xs font-medium text-stone-500 dark:text-zinc-400 mb-1.5">Rejim</label>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-stone-100 dark:bg-zinc-800">
+              <button id="modePracticeBtn" type="button"
+                class="py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition">
+                Mashq rejimi
+              </button>
+              <button id="modeExamBtn" type="button"
+                class="py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition">
+                Imtihon rejimi
+              </button>
+            </div>
+          </div>
+
+          <!-- Range / Filter Selector -->
+          <div>
+            <label for="rangeSelect" class="block text-xs font-medium text-stone-500 dark:text-zinc-400 mb-1.5">Savollar to‘plami</label>
+            <select id="rangeSelect"
+              class="w-full py-2 px-3 rounded-xl text-xs sm:text-sm font-medium bg-stone-100 dark:bg-zinc-800 border border-transparent focus:border-emerald-500 focus:outline-none transition">
+              <option value="all">Barchasi (1–100)</option>
+              <option value="1-25">1–25 savollar</option>
+              <option value="26-50">26–50 savollar</option>
+              <option value="51-75">51–75 savollar</option>
+              <option value="76-100">76–100 savollar</option>
+              <option value="mistakes">Xato qilinganlar (<span id="mistakeCountOpt">0</span>)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Toggles & Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-stone-100 dark:border-zinc-800/80">
+          <div class="flex flex-wrap items-center gap-4">
+            <!-- Auto-advance toggle -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm text-stone-700 dark:text-zinc-300">
+              <input id="autoAdvanceToggle" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+              <span>To‘g‘ri javobda keyingi savolga o‘tish</span>
+            </label>
+
+            <!-- Shuffle Questions toggle -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm text-stone-700 dark:text-zinc-300">
+              <input id="shuffleQuestionsToggle" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+              <span>Savollarni aralashtirish</span>
+            </label>
+
+            <!-- Shuffle Options toggle -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm text-stone-700 dark:text-zinc-300">
+              <input id="shuffleOptionsToggle" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+              <span>Variantlarni aralashtirish</span>
+            </label>
+          </div>
+
+          <!-- Reset Progress Button -->
+          <button id="resetProgressBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Natijalarni tozalash</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Study Area -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-between">
+
+    <!-- Compact Mode & Progress Strip -->
+    <div class="mb-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span id="modeBadge" class="px-2.5 py-1 rounded-lg font-medium bg-emerald-100/80 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            Mashq rejimi
+          </span>
+          <span id="rangeBadge" class="px-2.5 py-1 rounded-lg font-medium bg-stone-200/70 text-stone-700 dark:bg-zinc-800 dark:text-zinc-300">
+            Barchasi (1–100)
+          </span>
+        </div>
+
+        <!-- Live Stats -->
+        <div class="flex items-center gap-3 text-stone-600 dark:text-zinc-400 font-medium">
+          <span id="progressCounter">Savol 1 / 100</span>
+          <span class="text-stone-300 dark:text-zinc-700">•</span>
+          <span id="scoreSummary" class="text-emerald-600 dark:text-emerald-400">0 to‘g‘ri</span>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1.5 bg-stone-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300 rounded-full" style="width: 1%;"></div>
+      </div>
+    </div>
+
+    <!-- Empty State (e.g., when "Xato qilinganlar" has 0 items) -->
+    <div id="emptyStateCard" class="hidden bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 rounded-3xl p-8 sm:p-12 text-center shadow-xs my-auto">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="text-lg sm:text-xl font-semibold mb-2">Xato qilingan savollar yo‘q</h2>
+      <p class="text-sm text-stone-500 dark:text-zinc-400 max-w-md mx-auto mb-6">
+        Hozircha bu bo‘limda xato javob berilgan savollar mavjud emas. Barcha savollar to‘plamiga qaytishingiz mumkin.
+      </p>
+      <button id="backToAllBtn" type="button"
+        class="px-5 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs">
+        Barcha savollarga qaytish
+      </button>
+    </div>
+
+    <!-- Exam Summary View (shown after clicking "Imtihonni yakunlash") -->
+    <div id="examSummaryCard" class="hidden bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+          Imtihon yakunlandi
+        </span>
+        <h2 id="examScoreTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">
+          Natija: 0 / 100 (0%)
+        </h2>
+        <p id="examScoreSubtitle" class="text-sm text-stone-500 dark:text-zinc-400">
+          Barcha savollar bo‘yicha umumiy ko‘rsatkich
+        </p>
+      </div>
+
+      <!-- Breakdown Stats -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/50">
+          <div id="examCorrectCount" class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">0</div>
+          <div class="text-xs text-stone-600 dark:text-zinc-400 mt-0.5">To‘g‘ri</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/50">
+          <div id="examWrongCount" class="text-xl sm:text-2xl font-bold text-rose-600 dark:text-rose-400">0</div>
+          <div class="text-xs text-stone-600 dark:text-zinc-400 mt-0.5">Xato</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-stone-100/80 dark:bg-zinc-800/60 border border-stone-200/60 dark:border-zinc-700/50">
+          <div id="examUnansweredCount" class="text-xl sm:text-2xl font-bold text-stone-700 dark:text-zinc-300">0</div>
+          <div class="text-xs text-stone-600 dark:text-zinc-400 mt-0.5">Belgilanmagan</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="reviewExamBtn" type="button"
+          class="px-5 py-2.5 rounded-xl text-sm font-medium bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-90 transition">
+          Javoblarni ko‘rib chiqish
+        </button>
+        <button id="restartExamBtn" type="button"
+          class="px-5 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          Imtihonni qayta boshlash
+        </button>
+      </div>
+
+      <!-- Mistakes Review List inside Exam Summary -->
+      <div id="examMistakesSection" class="pt-4 border-t border-stone-200 dark:border-zinc-800 space-y-4">
+        <h3 class="text-sm font-semibold text-stone-700 dark:text-zinc-300">Xato qilingan va belgilanmagan savollar:</h3>
+        <div id="examMistakesList" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+
+    <!-- Active Question Card -->
+    <section id="questionCard" class="bg-white dark:bg-zinc-900 border border-stone-200/90 dark:border-zinc-800 rounded-3xl p-6 sm:p-10 shadow-xs transition-all">
+      <!-- Question Header Metadata -->
+      <div class="flex items-center justify-between gap-2 mb-5">
+        <span id="questionOriginalNum" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300">
+          1-savol
+        </span>
+        <span id="questionStatusTag" class="text-xs font-medium"></span>
+      </div>
+
+      <!-- Question Prompt -->
+      <h2 id="questionText" class="text-lg sm:text-xl md:text-2xl font-semibold leading-relaxed text-stone-900 dark:text-zinc-100 mb-7">
+        <!-- Populated dynamically -->
+      </h2>
+
+      <!-- Options Container -->
+      <div id="optionsList" class="space-y-3" role="radiogroup" aria-label="Javob variantlari">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Instant Feedback Banner (Practice Mode or Reviewed Exam) -->
+      <div id="feedbackBanner" class="hidden mt-6 p-4 rounded-2xl text-sm flex items-start gap-3">
+        <div id="feedbackIcon" class="shrink-0 mt-0.5"></div>
+        <div id="feedbackText" class="leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottomNav" class="mt-6 flex items-center justify-between gap-3">
+      <button id="prevBtn" type="button"
+        class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-sm font-medium bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 hover:bg-stone-100 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:pointer-events-none transition shadow-2xs">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Oldingi</span>
+      </button>
+
+      <!-- Finish Exam Button (Visible in Exam Mode) -->
+      <button id="finishExamBtn" type="button"
+        class="hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs">
+        <span>Imtihonni yakunlash</span>
+      </button>
+
+      <button id="nextBtn" type="button"
+        class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-sm font-medium bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition shadow-2xs">
+        <span>Keyingi</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Subtle Keyboard Shortcut Hint -->
+    <footer class="mt-8 text-center text-xs text-stone-400 dark:text-zinc-500 hidden sm:block">
+      Klaviatura yorliqlari: <kbd class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-sans">1</kbd> <kbd class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-sans">2</kbd> <kbd class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-sans">3</kbd> (yoki A, B, C) — javob tanlash, <kbd class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-sans">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-sans">→</kbd> — savollar aro o‘tish
+    </footer>
+  </main>
+
+  <!-- Question Map Modal ("Xarita") -->
+  <div id="mapModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/50 backdrop-blur-xs">
+    <div class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold">Savollar xaritasi</h3>
+          <p class="text-xs text-stone-500 dark:text-zinc-400">Istalgan savol raqamini bosib o‘ting</p>
+        </div>
+        <button id="closeMapBtn" type="button" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-zinc-800 transition" aria-label="Yopish">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="px-6 py-2.5 bg-stone-50 dark:bg-zinc-950/60 border-b border-stone-200/80 dark:border-zinc-800/80 flex flex-wrap items-center gap-4 text-xs text-stone-600 dark:text-zinc-400">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> To‘g‘ri</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Xato</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Belgilangan (Imtihon)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-stone-200 dark:bg-zinc-800 inline-block"></span> Javobsiz</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm ring-2 ring-stone-900 dark:ring-zinc-100 inline-block"></span> Joriy</span>
+      </div>
+
+      <!-- Numbered Grid -->
+      <div id="mapGrid" class="p-6 overflow-y-auto grid grid-cols-5 sm:grid-cols-10 gap-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Replaces native confirm()) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/50 backdrop-blur-xs">
+    <div class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl w-full max-w-sm p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-semibold">Natijalarni tozalash</h3>
+      <p class="text-sm text-stone-600 dark:text-zinc-400 leading-relaxed">
+        Barcha belgilangan javoblar va statistika o‘chiriladi. Davom etishni xohlaysizmi?
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancelResetBtn" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 transition">
+          Bekor qilish
+        </button>
+        <button id="confirmResetBtn" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-rose-600 hover:bg-rose-700 text-white transition">
+          Ha, tozalash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Exact 100 multiple-choice questions with verified ✅ answers
+     * 0-based answer indices: 0 = А, 1 = Б, 2 = В
+     */
+    const QUESTIONS = [
+      { id: 1, q: "«То» қайси ундошнинг йўғон шакли ҳисобланади?", opts: ["«та»", "«са»нинг маҳражидан чиқувчи йўғон ундош", "«То» ҳеч қайси ундошнинг йўғон шакли эмас"], ans: 0 },
+      { id: 2, q: "Ўзбек тилидаги қайси сўздаги «т» «то» товушини эслатади?", opts: ["«тўфон»", "«қатра»", "Барча жавоб тўғри"], ans: 2 },
+      { id: 3, q: "То сокин ҳолатда қандай талаффуз қилинади", opts: ["Чўзиб", "Қалқала қилиб", "Янада ёғон"], ans: 1 },
+      { id: 4, q: "«То» ундоши «та» билан нечта сифатда фарқланади?", opts: ["3 та", "4 та", "5 та"], ans: 0 },
+      { id: 5, q: "«Та» қандай товуш ҳисобланади?", opts: ["Муттасил", "Мустафил", "Мустаъил"], ans: 1 },
+      { id: 6, q: "Жим ҳарфи ўзининг шаклдошлари билан қандай фарқ қилади?", opts: ["Бошқа ҳарфлар билан бирика олиши билан", "Нуқталари билан", "Ўзидан аввалги ҳарфга қўшилиши билан"], ans: 1 },
+      { id: 7, q: "Жимнинг ҳосил бўлиш ўрни қайси?", opts: ["Тил ўртаси ва қаттиқ танглай", "Тил учи ва қаттиқ танглай", "Тил учи ва курак тишлар милки"], ans: 0 },
+      { id: 8, q: "Жим сокин ҳолатда қандай талаффуз қилинади?", opts: ["Қалқала қилиб", "Чўзиб", "Итбоқ қилиб"], ans: 0 },
+      { id: 9, q: "Жимнинг ўзбек тилидаги муқобили «ж» ҳарфи билан қандай фарқи бор?", opts: ["«ж» товуши тил олдида айтилади", "«ж» товуши доим тил ўртасида айтилади", "«ж» товуши йўғонроқ айтилади"], ans: 0 },
+      { id: 10, q: "«Хо»нинг ҳосил бўлиш ўрни қайси?", opts: ["Ҳалқумнинг юқориси, тилнинг негизи билан лаклук", "Ҳалқумнинг ости, тилнинг баҳияси билан лаклук", "Ҳалқумнинг юқориси, тилнинг баҳияси билан лаклук"], ans: 0 },
+      { id: 11, q: "«Хо» нинг талаффузида қайси нутқ аъзолари нофаол бўлади, дейилган?", opts: ["Ҳалқум", "Ун пайчалари", "Лаклук"], ans: 1 },
+      { id: 12, q: "«Хо» нимадан иборат ва қандай сифатда бўлади, дейилган?", opts: ["Шовқиндан иборат, жарангсиз", "Шовқиндан иборат, жарангли", "Тебранишдан иборат, йўғон"], ans: 0 },
+      { id: 13, q: "«Хо» ундоши қаерда ҳосил бўлади?", opts: ["Ҳалқум остидан, тил негизида ҳосил бўлади", "Ҳалқум олдидан, тил негизида ҳосил бўлади", "Ҳалқум юқорисида, тил негизида ҳосил бўлади"], ans: 2 },
+      { id: 14, q: "«ҳа» товушини талаффуз қилишда нимага доимо эътибор бериш керак дейилган?", opts: ["Ҳавони эркинроқ қўйиб талаффуз қилишга", "Аниқ ва тиниқ айтишга", "Барча жавоб тўғри"], ans: 2 },
+      { id: 15, q: "«Ҳа» товушининг ўзбекча муқобили қайси?", opts: ["«ҳ»", "«х»", "Бу товушнинг ўзбекча муқобили йўқ"], ans: 2 },
+      { id: 16, q: "Ҳалқум товушларини тўғри талаффуз қилишни осон ўзлаштириш учун аввал эътиборни нимага қаратиш лозим?", opts: ["Кўзгуга", "Ҳалқумга", "Овознинг оқимига"], ans: 1 },
+      { id: 17, q: "Бизнинг тилимиздаги ҳалқум товушларидан қайси товуш мисол қилиб кўрсатилган?", opts: ["«ҳ»", "«х»", "Бундай товуш бизнинг тилимизда деярли йўқ"], ans: 2 },
+      { id: 18, q: "«Ғойн» нинг талаффузида ун пайчалари қандай ҳолатда бўлади?", opts: ["Сокин", "Фаол", "Шовқинли"], ans: 1 },
+      { id: 19, q: "«Ғойн»нинг талаффузида овоз ҳиссаси қандай бўлади?", opts: ["Юқори", "Ўрта", "Қуйи"], ans: 0 },
+      { id: 20, q: "«Ғойн»нинг талаффузида овоз қандай бўлади?", opts: ["Жарангли", "Қалқалали", "Фаол"], ans: 0 },
+      { id: 21, q: "Тўғри жавобни топинг.", opts: ["«ғ» тил юқорисида, тил негизида ҳосил бўлади", "«ғойн» тил юқорисида, тил негизида ҳосил бўлади", "Барча жавоб тўғри"], ans: 2 },
+      { id: 22, q: "Ҳалқум товушларини тўғри талаффуз этишни осон ўзлаштириш учун аввало эътиборни нимага қаратиш керак?", opts: ["Ҳалқумга", "Тилнинг негизига", "Ҳиқилдоқ ости тоғайига"], ans: 0 },
+      { id: 23, q: "Ҳалқум товушларнинг талаффузида _____, бор кучни ҳалқумни ҳаракатлантиришга қаратилади. Таърифни тўлдиринг", opts: ["оғиз мушакларини эркин қўйиб", "оғиз мушакларини қаттиқ тутиб", "бўғиз мушакларини эркин қўйиб"], ans: 0 },
+      { id: 24, q: "Ўзбек тилидаги ҳалқум товушларини қайси?", opts: ["Ғ, нг, Х", "Фақат Ғ ва Х", "Бизнинг тилимизда деярли ҳалқум товуши йўқ"], ans: 2 },
+      { id: 25, q: "Қайси ундошлар ҳалқум ўртасидан ҳосил бўлсада, уларнинг маҳражларида фарқ бор?", opts: ["«Айн» ва ”Ғойн”", "«Айн» ва «Ҳа»", "«Хо» ва «Ғойн»"], ans: 1 },
+      { id: 26, q: "«Дал» ҳарфи имлода қайси томондаги ҳарфлар билан бирикади?", opts: ["Фақат ўзидан олдинги ҳарфга бирикади", "Фақат ўзидан кейинги ҳарфга бирикади", "Ҳар икки томондаги ҳарфлар билан бирикади"], ans: 0 },
+      { id: 27, q: "«Дал» имлода қачон шаклини ўзгартиради", opts: ["Ўзидан олдинги ҳарфга бирикканида", "Ҳар икки томондаги ҳарфларга бириккани", "У шаклини ўзгартирмайди"], ans: 2 },
+      { id: 28, q: "«Дал»нинг ҳосил бўлиш ўрни қайси?", opts: ["Тил учи юзаси ва милкининг курак тишларга туташ жойи", "Тил учи ва милкининг курак тишларга туташ жойи", "Тил учи юзаси ва милкининг ости"], ans: 0 },
+      { id: 29, q: "«Дал» сокин бўлганда қандай талаффуз қилинади?", opts: ["Жарангли", "Қалқала билан", "Итбоқли"], ans: 1 },
+      { id: 30, q: "«Дод»нинг ҳосил бўлиш ўрни қайси?", opts: ["Тилнинг ўнг бахяси билан озиқ тишлар", "Тилнинг ўнг ва чап бахяси билан курак тишларнинг ости.", "Тилнинг ўнг ва чап бахяси билан озиқ тишларнинг ичги девори."], ans: 2 },
+      { id: 31, q: "«Дод»ни талаффуз қилишда нимани очилиб қолишидан сақланиш керак дейилган?", opts: ["Димоғ очилиб қолишидан", "Тил очилиб қолишидан", "Барча жавоб тўғри"], ans: 0 },
+      { id: 32, q: "«Дод» ундошида ўзига хос қандай сифати бор?", opts: ["Иститола", "Итбоқ", "Иқлоб"], ans: 0 },
+      { id: 33, q: "______ чўзилиш дегани бўлиб, талаффуз пайтида тил ҳаво оқимининг таъсирида танглай олди томон ҳаракатланиб, олд милкка тақалишига айтилади. Таърифни тўлдиринг", opts: ["Итбоқ", "Иститола", "Иқлоб"], ans: 1 },
+      { id: 34, q: "«Зал» қайси ҳарфнинг махраждоши ҳисобланади?", opts: ["«Зо» нинг", "«За» нинг", "«Са» нинг"], ans: 2 },
+      { id: 35, q: "«Зал» қандай талаффуз қилинади?", opts: ["Ингичка, нафис", "Жарангли, бўғиқ", "Итбоқ билан, жарангли"], ans: 0 },
+      { id: 36, q: "«Зал»нинг ўзбек тилидаги муқобили қайси?", opts: ["«з»", "«с»", "Бундай товуш йўқ"], ans: 2 },
+      { id: 37, q: "«Зал» товуши қайси тилда мавжуд бўлган?", opts: ["Қадимги туркий тилда", "Қадимги форсчада", "Барча жавоб тўғри"], ans: 0 },
+      { id: 38, q: "«Зал»ни бугунги кунда қайси тилда кўришимиз мумкин?", opts: ["Хоразм лағчасида", "Туркман тилида", "Турк тилида"], ans: 1 },
+      { id: 39, q: "«Зо» ҳарфининг «То» ҳарфи билан қандай умумий жиҳати бор?", opts: ["Бир хил тусланади", "Бир хил махраждан чиқади", "Барча жавоб тўғри"], ans: 0 },
+      { id: 40, q: "«Зо»нинг ҳосил бўлиш ўрни қайси?", opts: ["Тил ўртаси билан курак тишларнинг қири", "Тил учи юзаси билан курак тишларнинг қири", "Тил учи юзаси билан курак тишларнинг милкни"], ans: 1 },
+      { id: 41, q: "«Зо» билан «зал» товушининг қандай фарқи бор?", opts: ["Итбоқ сифати билан", "Истеъло сифати билан", "Барча жавоб тўғри"], ans: 2 },
+      { id: 42, q: "Тил учи юзасини курак тишлар қирига босиб айтиладиган товушлар нечта?", opts: ["2 та", "3 та", "4 та"], ans: 1 },
+      { id: 43, q: "Қайси ҳарфлар махраждош ҳисобланади?", opts: ["«Син» ва «Са»", "«Сод» ва «Син»", "«Сод» ва «са»"], ans: 1 },
+      { id: 44, q: "«Сод» ўзининг қандай сифатлари билан хосланади?", opts: ["Истеъло ва итбоқ", "Фақат Истеъло", "Фақат Итбоқ"], ans: 0 },
+      { id: 45, q: "«Син» ва «Сод» нимада фарқли ҳисобланади?", opts: ["Сифатда", "Маҳражда", "Барча жавоб тўғри"], ans: 0 },
+      { id: 46, q: "Қайси ундошларнинг талаффузида муштараклик бор?", opts: ["Айн ва Ғойн", "Айн ва Ҳамза", "Ҳамза ва Ҳа"], ans: 1 },
+      { id: 47, q: "«Ҳ:ā», «Ҳа» ва «Хо» ундошлари нимаси билан бир-бирига ўхшаш?", opts: ["Овоз ва ҳавонинг эркин ҳаракати билан", "Шовқиннинг иштироки билан", "Барча жавоб тўғри"], ans: 2 },
+      { id: 48, q: "«Ҳатарли» сўзини чўзиб талаффуз қилиш билан унинг маъноси қандай сўзга ўзгариб кетади?", opts: ["«чирой»", "«муҳим»", "«биламан»"], ans: 1 },
+      { id: 49, q: "Қуръон ўқувчилар баъзан нимани елгил санашлари айтиб ўтилган?", opts: ["Сўзларни чўзиб ёки қисқа талаффуз қилиш", "Сукунларга эътибор бермаслик", "Вақфларга эътибор бермаслик"], ans: 0 },
+      { id: 50, q: "Араб тили имлосида чўзиқ унлилар қайси ҳарфлар билан ифодаланади?", opts: ["Та, я, алиф", "Алиф, вав, я", "Ҳамза, алиф, та"], ans: 1 },
+      { id: 51, q: "Араб тилидаги чўзиқ унлилар нима деб аталади?", opts: ["Мад ҳарфлари", "Сокин ҳарфлар", "Барча жавоб тўғри"], ans: 2 },
+      { id: 52, q: "Чўзиқ унлилар имлода қандай ҳолатда келиши мумкин?", opts: ["Кичрайтирилган шаклда", "Махсус белгилар билан", "Ҳаракатлар билан"], ans: 0 },
+      { id: 53, q: "«Шадда» сўзи арабчада қандай маъноларни англатади?", opts: ["«кучлилик»", "«қаттиқлик»", "Барча жавоб тўғри"], ans: 2 },
+      { id: 54, q: "«Шадда» белгиси қайси ҳарфдан кўчирилган?", opts: ["Син", "Шин", "Сод"], ans: 1 },
+      { id: 55, q: "Қайси ҳарфлар шаддали бўлиб келганда ғуннали қилиб ўқилади?", opts: ["«мим» ва «нун»", "«мин» ва «шин»", "«шин» ва «син»"], ans: 0 },
+      { id: 56, q: "Ғунна қилиш одатда нима дейилади?", opts: ["Ташдид", "Ғунна сифати", "Ғунна ходисаси"], ans: 1 },
+      { id: 57, q: "Ғунна нимага хос сифат ҳисобланади?", opts: ["Қуръон қироатига", "Араб балоғатига", "Барча Араб тилига"], ans: 0 },
+      { id: 58, q: "Танвин сўзнинг қаерида келади?", opts: ["Сўз ўртасида", "Сўз охирида", "Сўзнинг исталган жойида"], ans: 1 },
+      { id: 59, q: "Ҳарфга қўшфатҳа танвини қўйилганда, ундан сўнг таянч сифатида қайси ҳарфлар орттирилади?", opts: ["Алиф", "Я", "Барча жавоб тўғри"], ans: 2 },
+      { id: 60, q: "Алифдан кейин келган ҳамзага қўшфатҳали танвин орттирилганда қайси ҳарфлар таянч сифатида орттирилади?", opts: ["Алиф", "Я", "Ҳарф орттирилмайди"], ans: 2 },
+      { id: 61, q: "Қўшҳаракатли танвинда иккинчи ҳаракат нимани ифодалайди?", opts: ["Ҳамзани", "Қисқа унлини", "Нунни"], ans: 2 },
+      { id: 62, q: "Ҳозирда қабул қилинган имло ва кенг тарқалган мусҳафларга кўра, ҳамза неч хил кўринишда бўлади?", opts: ["2", "3", "4"], ans: 2 },
+      { id: 63, q: "Қайси мусҳафларнинг имлосига кўра алифнинг ҳарфининг ўзи, яъни ҳамза белгиси орттирилмаган ҳолида ҳам ҳамзани ифодалаб келади?", opts: ["Қадимги кўп мусҳафларда", "Айрим Туркия ва Покистон мусҳафларида", "Барча жавоб тўғри"], ans: 2 },
+      { id: 64, q: "Ҳамза белгиси алифдан ташқари яна қайси ҳарфлар билан ҳам келади?", opts: ["«Вав» ва «я»", "«Вав» ва «дал»", "«Я» ва «та»"], ans: 0 },
+      { id: 65, q: "«Я» ҳарфи ҳамзани кеча кўринишда ифодалаб беради?", opts: ["4", "3", "2"], ans: 1 },
+      { id: 66, q: "Тўгарак та сўзнинг қайси қисмида келади?", opts: ["Фақат сўз олдида", "Фақат сўз бошида", "Ҳар қандай жойда келади"], ans: 0 },
+      { id: 67, q: "Тўгарак та нинг неча хил шакли бор?", opts: ["2", "3", "4"], ans: 0 },
+      { id: 68, q: "Тўгарак та бўлган сўзга танвин орттирилганда, таянч сифатида қайси ҳарф қўшилади?", opts: ["Алиф", "Йа", "Ҳеч бир ҳарф қўшилмайди"], ans: 2 },
+      { id: 69, q: "Чўзиқ а унли товуши ёзувда қайси ҳарф билан ифодаланади?", opts: ["Алиф", "Йа ва вав", "Барча жавоб тўғри"], ans: 2 },
+      { id: 70, q: "Қуйидаги ҳолатларнинг қайси бири вақф деб аталади?", opts: ["Қироатни тугатиш учун тўхташ", "Қироатни давом эттириш учун тўхташ", "Барча жавоб тўғри"], ans: 2 },
+      { id: 71, q: "«Ибтидо» сўзи луғатда қандай маънони билдиради?", opts: ["«Бошламоқ»", "«Бирор нарсага киритрмоқ»", "Барча жавоб тўғри"], ans: 2 },
+      { id: 72, q: "Қироат илми истилоҳида «ибтидо» деб нимага айтилади?", opts: ["Қуръон ўқишга киришиш", "Вақф қилингандан кейин қироатни давом этириш", "Барча жавоб тўғри"], ans: 2 },
+      { id: 73, q: "«Васл» луғатда қандай маънони билдиради?", opts: ["Қўшмоқ", "Бирлаштирмоқ", "Барча жавоб тўғри"], ans: 2 },
+      { id: 74, q: "Ёзувда боғловчи ҳамзани қайси ҳаракат билан ўқиш кераклигини қаердан билинади?", opts: ["Махсус белгилар орқали", "Ёзувда бевосита билиб бўлмайди", "Ўзидан аввал келган ҳарфга кўра"], ans: 1 },
+      { id: 75, q: "Араб тилида калималар нечта сўз туркумига бўлинади?", opts: ["5 та", "3 та", "2 та"], ans: 1 },
+      { id: 76, q: "Боғловчи ҳамза неча ўринда алиф билан ўқилади?", opts: ["3 ўринда", "2 ўринда", "1 ўринда"], ans: 2 },
+      { id: 77, q: "Феъл туркумидаги калималарда сўзнинг нечанчи ҳарфи заммали бўлса, боғловчи ҳамза заммали ўқилади?", opts: ["Учинчи", "Иккинчи", "Биринчи"], ans: 0 },
+      { id: 78, q: "«Мад» неча ҳаракат миқдорича чўзилади?", opts: ["Икки, тўрт", "Беш, олти", "Барча жавоб тўғри"], ans: 2 },
+      { id: 79, q: "«Мад» белгиси ёзувда қаерга қўйилади?", opts: ["Унлиларни ифодалаб келаётган ҳарфга", "Унлиларни ифодалаб келаётган ҳаракатларга", "Унлиларни ифодалаб келаётган сўзнинг бошига"], ans: 0 },
+      { id: 80, q: "«Мад» ни ифодалаб келаётган белгига нима дейилади?", opts: ["«мад ҳодисаси»", "«мад аломати»", "«мад унлиси»"], ans: 1 },
+      { id: 81, q: "Мад нечта сабаб натижасида ҳосил бўлади?", opts: ["Уч", "Икки", "Беш"], ans: 1 },
+      { id: 82, q: "Мад ҳарфидан кейин сукун келса, у англатаётган унли неча ҳаракат миқдорича чўзилиши мумкин?", opts: ["Икки", "Тўрт", "Олти"], ans: 2 },
+      { id: 83, q: "Ўзбек тилида ҳам идғом ҳодисаси борми?", opts: ["Ҳа", "Йўқ", "Фақат 6 та сўзда бор"], ans: 0 },
+      { id: 84, q: "Араб тилида идғом неча хил бўлади?", opts: ["уч хил", "тўрт хил", "икки хил"], ans: 2 },
+      { id: 85, q: "Ноқис идғом Қуръонда асосан қайси ҳарфларга йўлиққанда кузатилади?", opts: ["Нун, мим, вав", "Алиф, вав, я", "Нун, вав, я"], ans: 2 },
+      { id: 86, q: "Ёзилсада, ўқилмайдиган ҳарфларнинг биринчи турига қайси ҳарф киради?", opts: ["Боғловчи ҳамзанинг алифи", "Айирувчи ҳамзанинг алифи", "Алфийя я ва алфийя вав"], ans: 0 },
+      { id: 87, q: "Ёзилсада, ўқилмайдиган ҳарфларнинг иккинчи туридаги ҳарфлар неча қисмга бўлинади?", opts: ["Икки турга", "Уч турга", "Тўрт турга"], ans: 1 },
+      { id: 88, q: "Сўз охиридаги махсус белгили алиф ҳарфи ўқиладими?", opts: ["Ўқилмайди", "Ўқилади", "Вақфда ўқилади"], ans: 0 },
+      { id: 89, q: "«Нутқ товушидаги оғизни тўлдирадиган «йўғонлик»» Ушбу матн қайси сўзнинг истилоҳий маъноси?", opts: ["Тарқиқ", "Тафхим", "Тартил"], ans: 1 },
+      { id: 90, q: "«Тарқиқ» луғатда қандай маънони билдиради?", opts: ["«Семиртириш», «тўлиштириш»", "«Ингичкалаштириш», «озғинлаштириш»", "«Сокинлаштириш», «сукунлаштириш»"], ans: 1 },
+      { id: 91, q: "Қайси нутқ товушлари тарқиқли ҳисобланади?", opts: ["Йўғон ундошлардан бошқа товушлар", "Ингичка ундошлардан бошқа товушлар", "Рўйхатда берилган 8 та товуш"], ans: 0 },
+      { id: 92, q: "Қайси 3 та нуқт товуши айрим ўринларда тафхимли бўлади?", opts: ["Алиф, Вав, Я", "Алиф, ро, лам", "Алиф, я, лам"], ans: 1 },
+      { id: 93, q: "«Ундош товушни тўлиқ билдириб талаффуз қилиш» бу қайси сўзнинг таърифи?", opts: ["Идғом", "Изҳор", "Иқлоб"], ans: 1 },
+      { id: 94, q: "Сокин нун нечта ундошга йўлиққанида ҳеч бир ўзгаришсиз бор ҳолича тўлиқ айтилади?", opts: ["Олтита", "Бешта", "Тўртта"], ans: 0 },
+      { id: 95, q: "«Бир ундош товушини бошқа бир ундошга бириктириб юбориш» бу қайси сўзнинг таърифи", opts: ["Идғом", "Изҳор", "Иқлоб"], ans: 0 },
+      { id: 96, q: "Сокин нун нечта ундошга йўлиққанида идғом қилинади?", opts: ["Олтита", "Бешта", "Тўртта"], ans: 0 },
+      { id: 97, q: "Нечта ҳолатда бошқа ўринларда сўзлар сукун билан вақф қилинади?", opts: ["Тўрт", "Уч", "Икки"], ans: 2 },
+      { id: 98, q: "Агар вақф қилинаётган сўз сукунли бўлса, нима қилинади?", opts: ["Унга танвин орттирилади", "Ўз ҳолича қолади", "У талаффуз қилинмайди"], ans: 1 },
+      { id: 99, q: "Мад ҳарфлари қандай ҳарфлар ҳисобланади?", opts: ["Сокин ҳарфлар", "Талаффуз қилинмайдиган ҳарфлар", "Вақф қилинмайдиган ҳарфлар"], ans: 0 },
+      { id: 100, q: "Қуръони Каримда тўхташ учун қўйилган белгилар нечта?", opts: ["Олтита", "Бешта", "Тўртта"], ans: 1 }
+    ];
+
+    const STORAGE_KEY = 'tajvid_quiz_v2';
+    const OPTION_LETTERS = ['А', 'Б', 'В'];
+
+    // Application State
+    let state = {
+      theme: 'light',
+      mode: 'practice', // 'practice' | 'exam'
+      range: 'all',     // 'all' | '1-25' | '26-50' | '51-75' | '76-100' | 'mistakes'
+      autoAdvance: false,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      currentIndex: 0,  // index inside filteredQuestionIds
+      answers: {},      // { [questionId]: originalOptionIndex }
+      examSubmitted: false,
+      showingExamSummary: false
+    };
+
+    // Runtime arrays for current filter/shuffle session
+    let activeQuestionIds = [];
+    let optionOrderMap = {}; // { [questionId]: [0, 1, 2] }
+    let autoAdvanceTimer = null;
+
+    // DOM Elements
+    const els = {
+      html: document.documentElement,
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
+      sunIcon: document.getElementById('sunIcon'),
+      moonIcon: document.getElementById('moonIcon'),
+      toggleSettingsBtn: document.getElementById('toggleSettingsBtn'),
+      settingsDrawer: document.getElementById('settingsDrawer'),
+      modePracticeBtn: document.getElementById('modePracticeBtn'),
+      modeExamBtn: document.getElementById('modeExamBtn'),
+      rangeSelect: document.getElementById('rangeSelect'),
+      mistakeCountOpt: document.getElementById('mistakeCountOpt'),
+      autoAdvanceToggle: document.getElementById('autoAdvanceToggle'),
+      shuffleQuestionsToggle: document.getElementById('shuffleQuestionsToggle'),
+      shuffleOptionsToggle: document.getElementById('shuffleOptionsToggle'),
+      resetProgressBtn: document.getElementById('resetProgressBtn'),
+      modeBadge: document.getElementById('modeBadge'),
+      rangeBadge: document.getElementById('rangeBadge'),
+      progressCounter: document.getElementById('progressCounter'),
+      scoreSummary: document.getElementById('scoreSummary'),
+      progressBar: document.getElementById('progressBar'),
+      emptyStateCard: document.getElementById('emptyStateCard'),
+      backToAllBtn: document.getElementById('backToAllBtn'),
+      examSummaryCard: document.getElementById('examSummaryCard'),
+      examScoreTitle: document.getElementById('examScoreTitle'),
+      examScoreSubtitle: document.getElementById('examScoreSubtitle'),
+      examCorrectCount: document.getElementById('examCorrectCount'),
+      examWrongCount: document.getElementById('examWrongCount'),
+      examUnansweredCount: document.getElementById('examUnansweredCount'),
+      reviewExamBtn: document.getElementById('reviewExamBtn'),
+      restartExamBtn: document.getElementById('restartExamBtn'),
+      examMistakesSection: document.getElementById('examMistakesSection'),
+      examMistakesList: document.getElementById('examMistakesList'),
+      questionCard: document.getElementById('questionCard'),
+      questionOriginalNum: document.getElementById('questionOriginalNum'),
+      questionStatusTag: document.getElementById('questionStatusTag'),
+      questionText: document.getElementById('questionText'),
+      optionsList: document.getElementById('optionsList'),
+      feedbackBanner: document.getElementById('feedbackBanner'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackText: document.getElementById('feedbackText'),
+      bottomNav: document.getElementById('bottomNav'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      finishExamBtn: document.getElementById('finishExamBtn'),
+      openMapBtn: document.getElementById('openMapBtn'),
+      closeMapBtn: document.getElementById('closeMapBtn'),
+      mapModal: document.getElementById('mapModal'),
+      mapGrid: document.getElementById('mapGrid'),
+      confirmModal: document.getElementById('confirmModal'),
+      cancelResetBtn: document.getElementById('cancelResetBtn'),
+      confirmResetBtn: document.getElementById('confirmResetBtn')
+    };
+
+    /**
+     * Wraps Arabic script runs in a span with the Arabic font class for crisp typography
+     */
+    function formatTextWithArabic(text) {
+      // Escape basic HTML first
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      // Wrap Arabic Unicode blocks
+      return escaped.replace(/([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)/g, '<span class="arabic-text" dir="rtl">$1</span>');
+    }
+
+    /**
+     * Load saved state from localStorage safely
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          state.theme = 'dark';
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    /**
+     * Save state to localStorage safely
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          mode: state.mode,
+          range: state.range,
+          autoAdvance: state.autoAdvance,
+          shuffleQuestions: state.shuffleQuestions,
+          shuffleOptions: state.shuffleOptions,
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          examSubmitted: state.examSubmitted
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    /**
+     * Apply light/dark theme to document
+     */
+    function applyTheme() {
+      if (state.theme === 'dark') {
+        els.html.classList.add('dark');
+        els.sunIcon.classList.remove('hidden');
+        els.moonIcon.classList.add('hidden');
+      } else {
+        els.html.classList.remove('dark');
+        els.sunIcon.classList.add('hidden');
+        els.moonIcon.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Fisher-Yates shuffle utility
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Build option order map for all questions
+     */
+    function buildOptionOrderMap() {
+      optionOrderMap = {};
+      QUESTIONS.forEach(q => {
+        const base = [0, 1, 2];
+        optionOrderMap[q.id] = state.shuffleOptions ? shuffleArray(base) : base;
+      });
+    }
+
+    /**
+     * Rebuild activeQuestionIds based on current range filter and shuffle setting
+     */
+    function rebuildActiveQuestions(preserveQuestionId = null) {
+      let filtered = QUESTIONS.filter(q => {
+        if (state.range === '1-25') return q.id >= 1 && q.id <= 25;
+        if (state.range === '26-50') return q.id >= 26 && q.id <= 50;
+        if (state.range === '51-75') return q.id >= 51 && q.id <= 75;
+        if (state.range === '76-100') return q.id >= 76 && q.id <= 100;
+        if (state.range === 'mistakes') {
+          const userAns = state.answers[q.id];
+          return userAns !== undefined && userAns !== q.ans;
+        }
+        return true;
+      }).map(q => q.id);
+
+      if (state.shuffleQuestions) {
+        filtered = shuffleArray(filtered);
+      }
+
+      activeQuestionIds = filtered;
+
+      if (preserveQuestionId !== null) {
+        const foundIdx = activeQuestionIds.indexOf(preserveQuestionId);
+        state.currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else if (state.currentIndex >= activeQuestionIds.length) {
+        state.currentIndex = Math.max(0, activeQuestionIds.length - 1);
+      }
+    }
+
+    /**
+     * Get mistake count across all 100 questions
+     */
+    function getMistakeCount() {
+      let count = 0;
+      QUESTIONS.forEach(q => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined && ans !== q.ans) count++;
+      });
+      return count;
+    }
+
+    /**
+     * Sync UI controls with state
+     */
+    function syncControlsUI() {
+      // Mode buttons in settings
+      if (state.mode === 'practice') {
+        els.modePracticeBtn.className = 'py-1.5 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 text-stone-900 dark:text-zinc-100 shadow-2xs transition';
+        els.modeExamBtn.className = 'py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium text-stone-500 dark:text-zinc-400 hover:text-stone-800 dark:hover:text-zinc-200 transition';
+        els.modeBadge.textContent = 'Mashq rejimi';
+        els.modeBadge.className = 'px-2.5 py-1 rounded-lg font-medium bg-emerald-100/80 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      } else {
+        els.modeExamBtn.className = 'py-1.5 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 text-stone-900 dark:text-zinc-100 shadow-2xs transition';
+        els.modePracticeBtn.className = 'py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium text-stone-500 dark:text-zinc-400 hover:text-stone-800 dark:hover:text-zinc-200 transition';
+        els.modeBadge.textContent = state.examSubmitted ? 'Imtihon (Tahlil)' : 'Imtihon rejimi';
+        els.modeBadge.className = 'px-2.5 py-1 rounded-lg font-medium bg-amber-100/80 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+      }
+
+      // Range select & badge
+      els.rangeSelect.value = state.range;
+      const rangeLabels = {
+        'all': 'Barchasi (1–100)',
+        '1-25': '1–25 savollar',
+        '26-50': '26–50 savollar',
+        '51-75': '51–75 savollar',
+        '76-100': '76–100 savollar',
+        'mistakes': 'Xato qilinganlar'
+      };
+      els.rangeBadge.textContent = rangeLabels[state.range] || 'Barchasi (1–100)';
+
+      // Update mistake count in select dropdown
+      const mistakesOption = els.rangeSelect.querySelector('option[value="mistakes"]');
+      if (mistakesOption) {
+        mistakesOption.textContent = `Xato qilinganlar (${getMistakeCount()})`;
+      }
+
+      // Checkboxes
+      els.autoAdvanceToggle.checked = state.autoAdvance;
+      els.shuffleQuestionsToggle.checked = state.shuffleQuestions;
+      els.shuffleOptionsToggle.checked = state.shuffleOptions;
+    }
+
+    /**
+     * Calculate statistics for the current active set of questions
+     */
+    function getActiveStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      activeQuestionIds.forEach(id => {
+        const q = QUESTIONS[id - 1];
+        const userAns = state.answers[id];
+        if (userAns !== undefined) {
+          answered++;
+          if (userAns === q.ans) correct++;
+          else wrong++;
+        }
+      });
+      return { total: activeQuestionIds.length, answered, correct, wrong };
+    }
+
+    /**
+     * Render Exam Summary screen
+     */
+    function renderExamSummary() {
+      const stats = getActiveStats();
+      const unanswered = stats.total - stats.answered;
+      const percent = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+
+      els.examScoreTitle.textContent = `Natija: ${stats.correct} / ${stats.total} (${percent}%)`;
+      els.examCorrectCount.textContent = stats.correct;
+      els.examWrongCount.textContent = stats.wrong;
+      els.examUnansweredCount.textContent = unanswered;
+
+      // Populate mistakes review list
+      els.examMistakesList.innerHTML = '';
+      const missedIds = activeQuestionIds.filter(id => {
+        const q = QUESTIONS[id - 1];
+        return state.answers[id] !== q.ans;
+      });
+
+      if (missedIds.length === 0) {
+        els.examMistakesSection.classList.add('hidden');
+      } else {
+        els.examMistakesSection.classList.remove('hidden');
+        missedIds.forEach(id => {
+          const q = QUESTIONS[id - 1];
+          const userAns = state.answers[id];
+          const item = document.createElement('div');
+          item.className = 'p-4 rounded-2xl bg-stone-50 dark:bg-zinc-950/70 border border-stone-200/80 dark:border-zinc-800 space-y-2 text-sm';
+
+          const userChoiceText = userAns !== undefined
+            ? `<span class="text-rose-600 dark:text-rose-400 font-medium">${formatTextWithArabic(q.opts[userAns])}</span>`
+            : `<span class="text-stone-400 italic">Belgilanmagan</span>`;
+
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-stone-500 dark:text-zinc-400">${q.id}-savol</span>
+              <button type="button" data-jump-id="${q.id}" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline">
+                Savolga o‘tish →
+              </button>
+            </div>
+            <p class="font-medium text-stone-900 dark:text-zinc-100">${formatTextWithArabic(q.q)}</p>
+            <div class="text-xs space-y-1 pt-1">
+              <div>Sizning javobingiz: ${userChoiceText}</div>
+              <div>To‘g‘ri javob: <span class="text-emerald-600 dark:text-emerald-400 font-semibold">${formatTextWithArabic(q.opts[q.ans])}</span></div>
+            </div>
+          `;
+          item.querySelector('[data-jump-id]').addEventListener('click', () => {
+            state.showingExamSummary = false;
+            const idx = activeQuestionIds.indexOf(q.id);
+            if (idx >= 0) state.currentIndex = idx;
+            render();
+          });
+          els.examMistakesList.appendChild(item);
+        });
+      }
+    }
+
+    /**
+     * Main Render Function
+     */
+    function render() {
+      syncControlsUI();
+      const stats = getActiveStats();
+
+      // Update top stats & progress bar
+      if (activeQuestionIds.length === 0) {
+        els.progressCounter.textContent = 'Savol 0 / 0';
+        els.progressBar.style.width = '0%';
+      } else {
+        els.progressCounter.textContent = `Savol ${state.currentIndex + 1} / ${activeQuestionIds.length}`;
+        const pct = Math.round(((state.currentIndex + 1) / activeQuestionIds.length) * 100);
+        els.progressBar.style.width = `${pct}%`;
+      }
+
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        els.scoreSummary.textContent = `${stats.answered} belgilangan`;
+      } else {
+        els.scoreSummary.textContent = `${stats.correct} to‘g‘ri`;
+      }
+
+      // Handle Empty State (e.g., 0 mistakes)
+      if (activeQuestionIds.length === 0) {
+        els.emptyStateCard.classList.remove('hidden');
+        els.questionCard.classList.add('hidden');
+        els.examSummaryCard.classList.add('hidden');
+        els.bottomNav.classList.add('hidden');
+        return;
+      }
+
+      // Handle Exam Summary View
+      if (state.mode === 'exam' && state.examSubmitted && state.showingExamSummary) {
+        els.emptyStateCard.classList.add('hidden');
+        els.questionCard.classList.add('hidden');
+        els.bottomNav.classList.add('hidden');
+        els.examSummaryCard.classList.remove('hidden');
+        renderExamSummary();
+        return;
+      }
+
+      // Show Question Card & Bottom Nav
+      els.emptyStateCard.classList.add('hidden');
+      els.examSummaryCard.classList.add('hidden');
+      els.questionCard.classList.remove('hidden');
+      els.bottomNav.classList.remove('hidden');
+
+      const qId = activeQuestionIds[state.currentIndex];
+      const question = QUESTIONS[qId - 1];
+      const userAnswer = state.answers[qId];
+      const isRevealed = (state.mode === 'practice' && userAnswer !== undefined) || (state.mode === 'exam' && state.examSubmitted);
+
+      // Question Number & Status Tag
+      els.questionOriginalNum.textContent = `${question.id}-savol`;
+      if (isRevealed) {
+        if (userAnswer === undefined) {
+          els.questionStatusTag.textContent = 'Belgilanmagan';
+          els.questionStatusTag.className = 'text-xs font-medium text-stone-400';
+        } else if (userAnswer === question.ans) {
+          els.questionStatusTag.textContent = 'To‘g‘ri javob';
+          els.questionStatusTag.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+        } else {
+          els.questionStatusTag.textContent = 'Xato javob';
+          els.questionStatusTag.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+        }
+      } else if (userAnswer !== undefined) {
+        els.questionStatusTag.textContent = 'Belgilangan';
+        els.questionStatusTag.className = 'text-xs font-medium text-amber-600 dark:text-amber-400';
+      } else {
+        els.questionStatusTag.textContent = '';
+      }
+
+      // Question Text
+      els.questionText.innerHTML = formatTextWithArabic(question.q);
+
+      // Render Options
+      const order = optionOrderMap[qId] || [0, 1, 2];
+      els.optionsList.innerHTML = '';
+
+      order.forEach((origOptIdx, displayIdx) => {
+        const optionText = question.opts[origOptIdx];
+        const letter = OPTION_LETTERS[displayIdx];
+        const isSelected = userAnswer === origOptIdx;
+        const isCorrectOption = origOptIdx === question.ans;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+        // Base classes
+        let cardClasses = 'w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-150 flex items-center gap-3.5 sm:gap-4 group focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ';
+        let badgeClasses = 'w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 transition-colors ';
+        let rightIconHTML = '';
+
+        if (!isRevealed) {
+          if (isSelected) {
+            // Selected in Exam mode before submission
+            cardClasses += 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-400 dark:border-amber-600 text-stone-900 dark:text-zinc-100 shadow-2xs';
+            badgeClasses += 'bg-amber-500 text-white';
+          } else {
+            // Default interactive state
+            cardClasses += 'bg-stone-50/70 dark:bg-zinc-950/50 border-stone-200/90 dark:border-zinc-800 hover:bg-stone-100/90 dark:hover:bg-zinc-800/80 hover:border-stone-300 dark:hover:border-zinc-700 text-stone-800 dark:text-zinc-200';
+            badgeClasses += 'bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-stone-600 dark:text-zinc-300 group-hover:border-stone-300 dark:group-hover:border-zinc-600';
+          }
+        } else {
+          // Revealed state (Practice answered OR Exam submitted)
+          if (isCorrectOption) {
+            cardClasses += 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-600 text-emerald-950 dark:text-emerald-100';
+            badgeClasses += 'bg-emerald-600 text-white';
+            rightIconHTML = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          } else if (isSelected && !isCorrectOption) {
+            cardClasses += 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-500 dark:border-rose-600 text-rose-950 dark:text-rose-100';
+            badgeClasses += 'bg-rose-600 text-white';
+            rightIconHTML = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 ml-auto" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+          } else {
+            cardClasses += 'bg-stone-50/40 dark:bg-zinc-950/30 border-stone-200/60 dark:border-zinc-800/60 text-stone-400 dark:text-zinc-500';
+            badgeClasses += 'bg-stone-100 dark:bg-zinc-900 text-stone-400 dark:text-zinc-600';
+          }
+        }
+
+        btn.className = cardClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letter}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug">${formatTextWithArabic(optionText)}</span>
+          ${rightIconHTML}
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(origOptIdx));
+        els.optionsList.appendChild(btn);
+      });
+
+      // Instant Feedback Banner
+      if (isRevealed) {
+        els.feedbackBanner.classList.remove('hidden');
+        const correctDisplayIdx = order.indexOf(question.ans);
+        const correctLetter = OPTION_LETTERS[correctDisplayIdx];
+        const correctText = formatTextWithArabic(question.opts[question.ans]);
+
+        if (userAnswer === question.ans) {
+          els.feedbackBanner.className = 'mt-6 p-4 rounded-2xl text-sm flex items-start gap-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200';
+          els.feedbackIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          els.feedbackText.innerHTML = `<strong>Barakalla!</strong> Javobingiz to‘g‘ri.`;
+        } else {
+          els.feedbackBanner.className = 'mt-6 p-4 rounded-2xl text-sm flex items-start gap-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60 text-rose-900 dark:text-rose-200';
+          els.feedbackIcon.innerHTML = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          els.feedbackText.innerHTML = `<strong>To‘g‘ri javob (${correctLetter}):</strong> ${correctText}`;
+        }
+      } else {
+        els.feedbackBanner.classList.add('hidden');
+      }
+
+      // Navigation Buttons State
+      els.prevBtn.disabled = state.currentIndex === 0;
+      els.nextBtn.disabled = state.currentIndex >= activeQuestionIds.length - 1;
+
+      if (state.mode === 'exam') {
+        els.finishExamBtn.classList.remove('hidden');
+        els.finishExamBtn.textContent = state.examSubmitted ? 'Natijalar sahifasi' : 'Imtihonni yakunlash';
+      } else {
+        els.finishExamBtn.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Handle selecting an option (origOptIdx is 0, 1, or 2)
+     */
+    function handleSelectOption(origOptIdx) {
+      if (activeQuestionIds.length === 0) return;
+      const qId = activeQuestionIds[state.currentIndex];
+      const question = QUESTIONS[qId - 1];
+
+      // In Practice mode, lock answer once chosen (unless user resets)
+      if (state.mode === 'practice' && state.answers[qId] !== undefined) {
+        return;
+      }
+      // In Exam mode after submission, lock answers
+      if (state.mode === 'exam' && state.examSubmitted) {
+        return;
+      }
+
+      state.answers[qId] = origOptIdx;
+      saveState();
+      render();
+
+      // Auto-advance in Practice mode if enabled and answer is correct
+      if (state.mode === 'practice' && state.autoAdvance && origOptIdx === question.ans) {
+        if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = setTimeout(() => {
+          if (state.currentIndex < activeQuestionIds.length - 1) {
+            state.currentIndex++;
+            saveState();
+            render();
+          }
+        }, 650);
+      }
+    }
+
+    /**
+     * Render Question Map Grid inside Modal
+     */
+    function renderMapGrid() {
+      els.mapGrid.innerHTML = '';
+      const listToShow = activeQuestionIds.length > 0 ? activeQuestionIds : QUESTIONS.map(q => q.id);
+
+      listToShow.forEach((qId, idx) => {
+        const question = QUESTIONS[qId - 1];
+        const userAns = state.answers[qId];
+        const isCurrent = activeQuestionIds[state.currentIndex] === qId;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.textContent = qId;
+
+        let classes = 'h-10 rounded-xl text-xs font-semibold flex items-center justify-center transition ';
+
+        if (userAns === undefined) {
+          classes += 'bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700 ';
+        } else if (state.mode === 'exam' && !state.examSubmitted) {
+          classes += 'bg-amber-400/90 text-stone-950 hover:bg-amber-400 ';
+        } else if (userAns === question.ans) {
+          classes += 'bg-emerald-500 text-white hover:bg-emerald-600 ';
+        } else {
+          classes += 'bg-rose-500 text-white hover:bg-rose-600 ';
+        }
+
+        if (isCurrent) {
+          classes += 'ring-2 ring-offset-2 ring-stone-900 dark:ring-zinc-100 dark:ring-offset-zinc-900 ';
+        }
+
+        cell.className = classes;
+        cell.addEventListener('click', () => {
+          if (activeQuestionIds.length > 0) {
+            state.currentIndex = idx;
+            state.showingExamSummary = false;
+            saveState();
+            render();
+          }
+          closeMapModal();
+        });
+
+        els.mapGrid.appendChild(cell);
+      });
+    }
+
+    function openMapModal() {
+      renderMapGrid();
+      els.mapModal.classList.remove('hidden');
+      els.mapModal.classList.add('flex');
+    }
+
+    function closeMapModal() {
+      els.mapModal.classList.add('hidden');
+      els.mapModal.classList.remove('flex');
+    }
+
+    // Event Listeners
+    els.themeToggleBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    els.toggleSettingsBtn.addEventListener('click', () => {
+      els.settingsDrawer.classList.toggle('hidden');
+    });
+
+    els.modePracticeBtn.addEventListener('click', () => {
+      if (state.mode === 'practice') return;
+      state.mode = 'practice';
+      state.showingExamSummary = false;
+      saveState();
+      render();
+    });
+
+    els.modeExamBtn.addEventListener('click', () => {
+      if (state.mode === 'exam') return;
+      state.mode = 'exam';
+      state.showingExamSummary = false;
+      saveState();
+      render();
+    });
+
+    els.rangeSelect.addEventListener('change', (e) => {
+      state.range = e.target.value;
+      state.currentIndex = 0;
+      state.showingExamSummary = false;
+      rebuildActiveQuestions();
+      saveState();
+      render();
+    });
+
+    els.backToAllBtn.addEventListener('click', () => {
+      state.range = 'all';
+      state.currentIndex = 0;
+      rebuildActiveQuestions();
+      saveState();
+      render();
+    });
+
+    els.autoAdvanceToggle.addEventListener('change', (e) => {
+      state.autoAdvance = e.target.checked;
+      saveState();
+    });
+
+    els.shuffleQuestionsToggle.addEventListener('change', (e) => {
+      const currentQId = activeQuestionIds[state.currentIndex] || null;
+      state.shuffleQuestions = e.target.checked;
+      rebuildActiveQuestions(currentQId);
+      saveState();
+      render();
+    });
+
+    els.shuffleOptionsToggle.addEventListener('change', (e) => {
+      state.shuffleOptions = e.target.checked;
+      buildOptionOrderMap();
+      saveState();
+      render();
+    });
+
+    // Navigation
+    els.prevBtn.addEventListener('click', () => {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        render();
+      }
+    });
+
+    els.nextBtn.addEventListener('click', () => {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      if (state.currentIndex < activeQuestionIds.length - 1) {
+        state.currentIndex++;
+        saveState();
+        render();
+      }
+    });
+
+    // Exam Actions
+    els.finishExamBtn.addEventListener('click', () => {
+      state.examSubmitted = true;
+      state.showingExamSummary = true;
+      saveState();
+      render();
+    });
+
+    els.reviewExamBtn.addEventListener('click', () => {
+      state.showingExamSummary = false;
+      state.currentIndex = 0;
+      render();
+    });
+
+    els.restartExamBtn.addEventListener('click', () => {
+      state.answers = {};
+      state.examSubmitted = false;
+      state.showingExamSummary = false;
+      state.currentIndex = 0;
+      buildOptionOrderMap();
+      rebuildActiveQuestions();
+      saveState();
+      render();
+    });
+
+    // Map Modal Events
+    els.openMapBtn.addEventListener('click', openMapModal);
+    els.closeMapBtn.addEventListener('click', closeMapModal);
+    els.mapModal.addEventListener('click', (e) => {
+      if (e.target === els.mapModal) closeMapModal();
+    });
+
+    // Reset Confirmation Modal Events
+    els.resetProgressBtn.addEventListener('click', () => {
+      els.confirmModal.classList.remove('hidden');
+      els.confirmModal.classList.add('flex');
+    });
+
+    els.cancelResetBtn.addEventListener('click', () => {
+      els.confirmModal.classList.add('hidden');
+      els.confirmModal.classList.remove('flex');
+    });
+
+    els.confirmModal.addEventListener('click', (e) => {
+      if (e.target === els.confirmModal) {
+        els.confirmModal.classList.add('hidden');
+        els.confirmModal.classList.remove('flex');
+      }
+    });
+
+    els.confirmResetBtn.addEventListener('click', () => {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      state.answers = {};
+      state.examSubmitted = false;
+      state.showingExamSummary = false;
+      state.currentIndex = 0;
+      if (state.range === 'mistakes') {
+        state.range = 'all';
+      }
+      buildOptionOrderMap();
+      rebuildActiveQuestions();
+      saveState();
+      render();
+      els.confirmModal.classList.add('hidden');
+      els.confirmModal.classList.remove('flex');
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Ignore if modal is open or user is interacting with a select/input
+      if (!els.mapModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeMapModal();
+        return;
+      }
+      if (!els.confirmModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          els.confirmModal.classList.add('hidden');
+          els.confirmModal.classList.remove('flex');
+        }
+        return;
+      }
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+
+      // Option Selection: 1/2/3 or A/B/C (Latin & Cyrillic)
+      if (['1', 'a', 'а'].includes(key)) {
+        e.preventDefault();
+        const qId = activeQuestionIds[state.currentIndex];
+        const order = optionOrderMap[qId] || [0, 1, 2];
+        handleSelectOption(order[0]);
+      } else if (['2', 'b', 'б'].includes(key)) {
+        e.preventDefault();
+        const qId = activeQuestionIds[state.currentIndex];
+        const order = optionOrderMap[qId] || [0, 1, 2];
+        handleSelectOption(order[1]);
+      } else if (['3', 'c', 'в'].includes(key)) {
+        e.preventDefault();
+        const qId = activeQuestionIds[state.currentIndex];
+        const order = optionOrderMap[qId] || [0, 1, 2];
+        handleSelectOption(order[2]);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        els.prevBtn.click();
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
+        // Avoid triggering Space/Enter twice if focused on a button
+        if (document.activeElement.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) {
+          return;
+        }
+        e.preventDefault();
+        els.nextBtn.click();
+      }
+    });
+
+    // Initialize Application
+    loadState();
+    applyTheme();
+    buildOptionOrderMap();
+    rebuildActiveQuestions();
+    render();
+  </script>
+</body>
+</html>
